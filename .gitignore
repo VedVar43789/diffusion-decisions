@@ -17,7 +17,9 @@ checkpoints/
 *.pth
 *.safetensors
 *.msgpack
-results/
+# Large result files stay local; markdown write-ups in results/ are tracked
+results/*
+!results/*.md
 
 # Keep generated template data out unless small
 data/templates/*
