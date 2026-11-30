@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 01_toy_decision_time | Vedant | Done |
 | 02_template_sentences | Shiv | Done |
-| 03_elf_noise_recover (Colab) | Vishudh | Done on a T4; 1000-sample eval sanity check still to run |
+| 03_elf_noise_recover_colab | Vishudh | Done on a T4; 1000-sample eval sanity check still to run |
 
 ## 01: Toy decision time
 
