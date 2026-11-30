@@ -44,7 +44,7 @@ Figures: [recovery curves](../figures/toy_recovery_curves.png), [measured vs pre
 **Question:** Can we generate labeled sentences (pattern, category, exact word per position)?
 
 **Setup**
-- 3 patterns, all 5 words long so length does not reveal the pattern: animal_eats ("the dog eats the bone"), person_visits ("the girl visits the park"), animal_rests ("the small cat sleeps quietly").
+- 3 patterns, all 5 words long so length does not reveal the pattern: animal_eats ("the dog bit the bone"), person_visits ("the girl visited the park"), animal_rests ("the small cat lay quietly").
 - 9 categories x 16 words, with no word in two categories.
 - 3000 sentences per slot size (2, 4, 8, 16 words per slot), saved to `data/templates/templates_k{k}.jsonl`.
 
@@ -59,10 +59,10 @@ Figures: [recovery curves](../figures/toy_recovery_curves.png), [measured vs pre
 
 **Key observations**
 - The generator and labels work. Small slot sizes repeat heavily, which is fine for measurement but not for training.
-- Tokenizer check: 40 of 144 words split into more than one token under at least one tokenizer. T5 (ELF) splits most of them, including common words and many verbs ending in -s. BERT (FLM) splits only 8 (chews, licks, buries, cleans, barks, swims, hops, naps).
-- The T5 counts may be inflated, because the check added a leading space only for T5. This needs a recheck by tokenizing full sentences.
+- First word lists: 40 of 144 words split into more than one token. Rechecking on full sentences confirmed the T5 count was real, not caused by the leading space. T5 (ELF) split all 40 (mostly verbs ending in -s, plus pig, lion, tiger, wolf, fox, king, nut and four adverbs). BERT (FLM) split 8.
+- Fix: we replaced the split words instead of measuring recovery at the word level, since multi-token words would make sentence length in tokens depend on the pattern again. All verbs are now past tense, because most -s forms split in T5. After the fix, all 73728 possible sentences are exactly 5 tokens in both T5 and BERT, so one word is one token.
 
-**Next step:** Recheck T5 tokenization on full sentences, then either replace split words or measure recovery at the word level (a word counts as recovered only if all its tokens are).
+**Next step:** Use these sentences in Notebook 03 to run noise and recover on ELF.
 
 ## 03: ELF noise and recover
 

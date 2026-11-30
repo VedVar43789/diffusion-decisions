@@ -1,6 +1,7 @@
 # Main PyTorch environment (toy model, templates, FLM, controlled pair).
 # ELF runs in a separate JAX environment, see README.
 numpy
+pandas
 matplotlib
 jupyter
 torch

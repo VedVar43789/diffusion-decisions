@@ -31,6 +31,7 @@ ELF uses JAX and lives in a separate environment so it does not clash with PyTor
 | Figure | How to reproduce |
 | --- | --- |
 | `figures/toy_recovery_curves.png`, `figures/toy_decision_time_vs_V.png` | Run `notebooks/preliminary/01_toy_decision_time.ipynb` top to bottom (seed 0), from inside `notebooks/preliminary/` |
+| `data/templates/templates_k{2,4,8,16}.jsonl` and the tokenizer check | Run `notebooks/preliminary/02_template_sentences.ipynb` top to bottom (seed 0), from inside `notebooks/preliminary/`. Needs internet the first time to download the T5 and BERT tokenizers |
 
 ## Notes
 
