@@ -1,0 +1,11 @@
+# ELF-B unconditional sanity check: only the first config of
+# external/ELF/src/configs/sampling_configs/uncond_sampling_configs.yml
+# (32-step SDE, gamma 1.5, SC-CFG 3). The README values for ELF-B
+# (Gen. PPL 24.1, entropy 5.15) are for this config. The original file also
+# runs a 64-step config, which roughly triples the eval time.
+- sampling_method: sde
+  num_sampling_steps: [32]
+  cfgs: [1]
+  sde_gamma: 1.5
+  self_cond_cfg_scales: [3]
+  time_schedule: logit_normal

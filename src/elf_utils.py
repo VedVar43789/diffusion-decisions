@@ -92,11 +92,10 @@ class ELFRunner:
         included, attends only to the real tokens. Default: all tokens real.
         """
         ids = ids.to(self.device)
-        if valid is None:
-            mask = torch.ones_like(ids)
-        else:
-            valid = valid.to(self.device).float()
-            mask = valid[:, None, :].expand(-1, ids.shape[1], -1)  # (B, S, S)
+        # A 2D (B, S) key mask lets every position attend only to the real tokens,
+        # which equals the repo 3D mask (all rows identical) and also works in
+        # transformers >= 4.45, where T5 rejects 3D masks.
+        mask = torch.ones_like(ids) if valid is None else valid.to(self.device).long()
         h = self.encoder(input_ids=ids, attention_mask=mask, deterministic=True)
         return (h.float() - self.latent_mean) / self.latent_std
 

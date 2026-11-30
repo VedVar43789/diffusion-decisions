@@ -44,10 +44,13 @@ bash scripts/launch.sh eval src/configs/training_configs/train_owt_ELF-B.yml \
     --config_override use_wandb=false \
     --config_override global_batch_size=32 \
     --config_override eval_ppl_batch_size=8 \
-    --config_override use_bf16=true
+    --config_override use_bf16=true \
+    --config_override sampling_configs_path=$(pwd)/../../configs/elf_uncond_32step.yml
 ```
 
-Use `use_bf16=false` on a T4 (no native bf16) and `global_batch_size=16` if memory runs out.
+Use `use_bf16=false` on a T4 (no native bf16) and `global_batch_size=16` if memory runs out. `configs/elf_uncond_32step.yml` keeps only the 32-step sampler that the expected numbers refer to; the repo default also runs a 64-step sampler, which roughly triples the time.
+
+On Python 3.13 (current Colab), `transformers<4.45` cannot be installed (its `tokenizers` 0.19 has no wheel and needs Rust to build). Use `transformers>=4.45,<5` with `huggingface-hub<1.0`; we checked that ELF gives the same predicted tokens and decoded text as the pinned versions.
 
 ## Reproducing figures
 
