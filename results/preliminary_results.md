@@ -9,7 +9,7 @@
 | Notebook | Owner | Status |
 | --- | --- | --- |
 | 01_toy_decision_time | Vedant | Done |
-| 02_template_sentences | Shiv | Not started |
+| 02_template_sentences | Shiv | Done |
 | 03_elf_noise_recover | Vishudh | Not started |
 
 ## 01: Toy decision time
@@ -41,18 +41,28 @@ Figures: [recovery curves](../figures/toy_recovery_curves.png), [measured vs pre
 
 ## 02: Template sentences
 
-**Question:** _To fill in (Shiv)._
+**Question:** Can we generate labeled sentences (pattern, category, exact word per position)?
 
 **Setup**
-- _To fill in._
+- 3 patterns, all 5 words long so length does not reveal the pattern: animal_eats ("the dog eats the bone"), person_visits ("the girl visits the park"), animal_rests ("the small cat sleeps quietly").
+- 9 categories x 16 words, with no word in two categories.
+- 3000 sentences per slot size (2, 4, 8, 16 words per slot), saved to `data/templates/templates_k{k}.jsonl`.
 
 **Results**
-_To fill in._
+
+| Slot size | Vocab | Possible sentences | Unique in 3000 |
+| --- | --- | --- | --- |
+| 2 | 18 | 32 | 32 |
+| 4 | 36 | 384 | 374 |
+| 8 | 72 | 5120 | 1757 |
+| 16 | 144 | 73728 | 2758 |
 
 **Key observations**
-- _To fill in._
+- The generator and labels work. Small slot sizes repeat heavily, which is fine for measurement but not for training.
+- Tokenizer check: 40 of 144 words split into more than one token under at least one tokenizer. T5 (ELF) splits most of them, including common words and many verbs ending in -s. BERT (FLM) splits only 8 (chews, licks, buries, cleans, barks, swims, hops, naps).
+- The T5 counts may be inflated, because the check added a leading space only for T5. This needs a recheck by tokenizing full sentences.
 
-**Next step:** _To fill in._
+**Next step:** Recheck T5 tokenization on full sentences, then either replace split words or measure recovery at the word level (a word counts as recovered only if all its tokens are).
 
 ## 03: ELF noise and recover
 
