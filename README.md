@@ -24,7 +24,30 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-ELF uses JAX and lives in a separate environment so it does not clash with PyTorch. Setup steps will be added with `03_elf_noise_recover`.
+### ELF environment (separate)
+
+We use the PyTorch port of ELF (`pytorch_elf` branch) with the converted checkpoint `embedded-language-flows/ELF-B-owt-torch`. Its pinned versions (Python 3.10, numpy < 2, transformers < 4.45) clash with the main environment, so it gets its own:
+
+```bash
+git clone --branch pytorch_elf --single-branch https://github.com/lillian039/ELF external/ELF
+uv venv --python 3.10 .venv-elf
+VIRTUAL_ENV=.venv-elf uv pip install -r external/ELF/requirements.txt ipykernel nbconvert pandas matplotlib
+```
+
+On Colab, skip the venv and run `pip install -r external/ELF/requirements.txt` in the runtime.
+
+Sanity check (unconditional generation, expect Gen. PPL about 24.1 and entropy about 5.15). Run from `external/ELF/`:
+
+```bash
+bash scripts/launch.sh eval src/configs/training_configs/train_owt_ELF-B.yml \
+    --checkpoint_path embedded-language-flows/ELF-B-owt-torch \
+    --config_override use_wandb=false \
+    --config_override global_batch_size=32 \
+    --config_override eval_ppl_batch_size=8 \
+    --config_override use_bf16=true
+```
+
+Use `use_bf16=false` on a T4 (no native bf16) and `global_batch_size=16` if memory runs out.
 
 ## Reproducing figures
 
@@ -32,6 +55,8 @@ ELF uses JAX and lives in a separate environment so it does not clash with PyTor
 | --- | --- |
 | `figures/toy_recovery_curves.png`, `figures/toy_decision_time_vs_V.png` | Run `notebooks/preliminary/01_toy_decision_time.ipynb` top to bottom (seed 0), from inside `notebooks/preliminary/` |
 | `data/templates/templates_k{2,4,8,16}.jsonl` and the tokenizer check | Run `notebooks/preliminary/02_template_sentences.ipynb` top to bottom (seed 0), from inside `notebooks/preliminary/`. Needs internet the first time to download the T5 and BERT tokenizers |
+| `results/elf_feeding_check.json` (how to feed sentences to ELF) | From the repo root: `.venv-elf/bin/python src/elf_feeding_check.py` (downloads one 500 MB ELF training shard for the splice option) |
+| ELF sanity check, `figures/elf_recovery_examples.png`, `figures/elf_recovery_by_position.png` (and their `_snr` versions), `results/elf_decision_times.csv` | Open `notebooks/preliminary/03_elf_noise_recover_colab.ipynb` in Colab with a T4 GPU and run all cells |
 
 ## Notes
 

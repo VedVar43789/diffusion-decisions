@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .venv/
+.venv-elf/
 venv/
 env/
 
@@ -24,3 +25,6 @@ results/*
 # Keep generated template data out unless small
 data/templates/*
 !data/templates/.gitkeep
+
+# Cloned third-party repos (ELF, FLM)
+external/
