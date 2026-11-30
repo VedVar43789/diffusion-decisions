@@ -7,7 +7,8 @@ We measure when a continuous diffusion language model recovers each part of a se
 ## Repo layout
 
 ```
-notebooks/   01_toy_decision_time, 02_template_data, 03_elf_demo
+notebooks/
+  preliminary/   01_toy_decision_time, 02_template_sentences, 03_elf_noise_recover
 src/         toy.py, templates.py, noise_recover.py
 data/templates/
 figures/
@@ -23,13 +24,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-ELF uses JAX and lives in a separate environment so it does not clash with PyTorch. Setup steps will be added with `03_elf_demo`.
+ELF uses JAX and lives in a separate environment so it does not clash with PyTorch. Setup steps will be added with `03_elf_noise_recover`.
 
 ## Reproducing figures
 
 | Figure | How to reproduce |
 | --- | --- |
-| `figures/toy_recovery_curves.png`, `figures/toy_decision_time_vs_V.png` | Run `notebooks/01_toy_decision_time.ipynb` top to bottom (seed 0), from inside `notebooks/` |
+| `figures/toy_recovery_curves.png`, `figures/toy_decision_time_vs_V.png` | Run `notebooks/preliminary/01_toy_decision_time.ipynb` top to bottom (seed 0), from inside `notebooks/preliminary/` |
 
 ## Notes
 

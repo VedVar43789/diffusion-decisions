@@ -46,7 +46,8 @@ Decision time per level; share of sentences where pattern < category < word; pre
 ## Repo layout
 ```
 README.md, requirements.txt, .gitignore
-notebooks/   01_toy_decision_time, 02_template_data, 03_elf_demo
+notebooks/
+  preliminary/   01_toy_decision_time, 02_template_sentences, 03_elf_noise_recover
 src/         toy.py, templates.py, noise_recover.py
 data/templates/
 figures/
