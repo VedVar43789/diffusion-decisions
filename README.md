@@ -29,7 +29,7 @@ ELF uses JAX and lives in a separate environment so it does not clash with PyTor
 
 | Figure | How to reproduce |
 | --- | --- |
-| Toy recovery curves and predicted vs measured decision time | Run `notebooks/01_toy_decision_time.ipynb` top to bottom (seed 0) |
+| `figures/toy_recovery_curves.png`, `figures/toy_decision_time_vs_V.png` | Run `notebooks/01_toy_decision_time.ipynb` top to bottom (seed 0), from inside `notebooks/` |
 
 ## Notes
 
