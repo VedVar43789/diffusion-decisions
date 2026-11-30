@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+
+# Data, checkpoints and large results (never commit)
+data/raw/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.msgpack
+results/
+
+# Keep generated template data out unless small
+data/templates/*
+!data/templates/.gitkeep

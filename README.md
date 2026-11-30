@@ -1,0 +1,37 @@
+# When Do Diffusion Language Models Make Up Their Minds?
+
+DSC 180 capstone, Team D32 (UCSD). Vedant Vardhaan, Shiv Mehta, Vishudh Shah. Mentor: Prof. Yusu Wang (with Qingsong Wang).
+
+We measure when a continuous diffusion language model recovers each part of a sentence (pattern, word category, exact word), and test whether storing words as one-hot vectors (FLM) or as meaning vectors (ELF) changes that order.
+
+## Repo layout
+
+```
+notebooks/   01_toy_decision_time, 02_template_data, 03_elf_demo
+src/         toy.py, templates.py, noise_recover.py
+data/templates/
+figures/
+```
+
+## Setup
+
+Main environment (PyTorch):
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+ELF uses JAX and lives in a separate environment so it does not clash with PyTorch. Setup steps will be added with `03_elf_demo`.
+
+## Reproducing figures
+
+| Figure | How to reproduce |
+| --- | --- |
+| Toy recovery curves and predicted vs measured decision time | Run `notebooks/01_toy_decision_time.ipynb` top to bottom (seed 0) |
+
+## Notes
+
+- Random seeds are fixed in every notebook and script.
+- Checkpoints, `data/raw/` and large results are never committed.
