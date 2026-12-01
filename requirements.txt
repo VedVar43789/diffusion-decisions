@@ -1,5 +1,5 @@
 # Main PyTorch environment (toy model, templates, FLM, controlled pair).
-# ELF runs in a separate JAX environment, see README.
+# ELF runs in its own environment (.venv-elf, PyTorch port), see README.
 numpy
 pandas
 matplotlib
